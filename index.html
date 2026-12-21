@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanrachna | College Event & Technical Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Theme Variables: Dark Mode (Default) */
+    :root, [data-theme="dark"] {
+      --bg-primary: #0B1120;
+      --bg-secondary: #131C31;
+      --bg-glass: rgba(19, 28, 49, 0.65);
+      --nav-bg: rgba(11, 17, 32, 0.78);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --accent-blue: #3B82F6;
+      --accent-purple: #8B5CF6;
+      --accent-cyan: #06B6D4;
+      --border-glass: rgba(255, 255, 255, 0.09);
+      --card-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      --grid-line: rgba(255, 255, 255, 0.035);
+      --gradient-primary: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+      --gradient-glow: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+      --badge-bg: rgba(59, 130, 246, 0.14);
+      --badge-text: #60A5FA;
+    }
+
+    /* Theme Variables: Light Mode */
+    [data-theme="light"] {
+      --bg-primary: #F8FAFC;
+      --bg-secondary: #FFFFFF;
+      --bg-glass: rgba(255, 255, 255, 0.85);
+      --nav-bg: rgba(248, 250, 252, 0.85);
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --accent-blue: #2563EB;
+      --accent-purple: #7C3AED;
+      --accent-cyan: #0891B2;
+      --border-glass: rgba(15, 23, 42, 0.1);
+      --card-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+      --grid-line: rgba(15, 23, 42, 0.04);
+      --gradient-primary: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+      --gradient-glow: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(124, 58, 237, 0.12));
+      --badge-bg: rgba(37, 99, 235, 0.1);
+      --badge-text: #2563EB;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    h1, h2, h3, h4, .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .gradient-text {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--gradient-primary);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(139, 92, 246, 0.42);
+    }
+
+    .btn-outline {
+      background: var(--bg-glass);
+      color: var(--text-main);
+      border: 1px solid var(--border-glass);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-3px);
+    }
+
+    /* Section Header */
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 56px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      color: var(--badge-text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    section {
+      padding: 96px 0;
+    }
+
+    /* 1. Sticky Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-glass);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 76px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--gradient-primary);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #fff;
+      font-size: 1.15rem;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gradient-primary);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Theme Toggle Button */
+    .theme-toggle {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--border-glass);
+      background: var(--bg-glass);
+      color: var(--text-main);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-blue);
+      transform: rotate(15deg);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* 2. Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 25%, rgba(59, 130, 246, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.14) 0%, transparent 50%);
+      filter: blur(28px);
+      animation: pulseBg 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseBg {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.08); opacity: 1; }
+    }
+
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: 
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 82%);
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 26px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .hero-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 12px #22C55E;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6.2vw, 4.7rem);
+      line-height: 1.08;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin: 0 auto 38px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* 3. Quick Stats Bar */
+    .stats-section {
+      padding: 0 0 50px;
+      margin-top: -55px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      padding: 36px 24px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .stat-item {
+      text-align: center;
+      position: relative;
+    }
+
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: -12px;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: var(--border-glass);
+    }
+
+    .stat-number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    /* 4. Upcoming Events Section */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 28px;
+    }
+
+    .event-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--card-shadow);
+    }
+
+    .event-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(59, 130, 246, 0.55);
+    }
+
+    .event-img {
+      height: 210px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+
+    .event-card:hover .event-img img {
+      transform: scale(1.07);
+    }
+
+    .event-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      color: #fff;
+    }
+
+    .badge-tech { background: rgba(59, 130, 246, 0.9); }
+    .badge-cultural { background: rgba(139, 92, 246, 0.9); }
+    .badge-workshop { background: rgba(6, 182, 212, 0.9); }
+
+    .event-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-body h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .event-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+
+    .event-meta span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .event-body .btn {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    /* 5. What We Do / About Section */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .pillar-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      padding: 36px 28px;
+      transition: all 0.35s ease;
+      box-shadow: var(--card-shadow);
+    }
+
+    .pillar-card:hover {
+      border-color: rgba(139, 92, 246, 0.5);
+      transform: translateY(-6px);
+    }
+
+    .pillar-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--gradient-glow);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+      color: var(--accent-blue);
+    }
+
+    .pillar-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .pillar-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 6. Mini Gallery (Bento Grid) */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 220px;
+      gap: 18px;
+    }
+
+    .bento-item {
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--card-shadow);
+    }
+
+    .bento-item.large {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .bento-item.wide {
+      grid-column: span 2;
+    }
+
+    .bento-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+
+    .bento-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .bento-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 17, 32, 0.85), transparent 60%);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .bento-item:hover .bento-overlay {
+      opacity: 1;
+    }
+
+    .bento-overlay span {
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* 7. CTA Banner */
+    .cta-banner {
+      background: var(--gradient-primary);
+      border-radius: 26px;
+      padding: 68px 36px;
+      text-align: center;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(59, 130, 246, 0.28);
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      margin-bottom: 16px;
+    }
+
+    .cta-banner p {
+      max-width: 560px;
+      margin: 0 auto 30px;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 1.05rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      background: #fff;
+      color: #0F172A;
+    }
+
+    .btn-white:hover {
+      background: #F1F5F9;
+      transform: translateY(-3px);
+    }
+
+    .btn-glass-white {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-glass-white:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-3px);
+    }
+    /*sanrachna team*/
+    .team-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 22px;
+}
+
+.team-card {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: 18px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent-blue);
+}
+
+.team-avatar {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  padding: 3px;
+  background: var(--gradient-primary);
+  overflow: hidden;
+}
+
+.team-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  background: var(--bg-secondary);
+}
+
+.team-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+.team-role {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  margin-bottom: 8px;
+}
+
+.team-meta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.team-links {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.team-links a {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--border-glass);
+  color: var(--text-muted);
+  transition: all 0.25s ease;
+}
+
+.team-links a:hover {
+  color: #fff;
+  background: var(--gradient-primary);
+  border-color: transparent;
+}
+
+    /* 8. Footer */
+    footer {
+      border-top: 1px solid var(--border-glass);
+      padding: 64px 0 32px;
+      background: var(--bg-secondary);
+      transition: background-color 0.35s ease;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand p {
+      color: var(--text-muted);
+      margin-top: 16px;
+      max-width: 320px;
+      font-size: 0.95rem;
+    }
+
+    .footer-links h4 {
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+    }
+
+    .footer-links ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-blue);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .social-links a {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-glass);
+      display: grid;
+      place-items: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: #fff;
+      background: var(--gradient-primary);
+      border-color: transparent;
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-glass);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Registration Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 17, 32, 0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: grid;
+    }
+
+    .modal-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      padding: 32px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .modal-box h3 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-box p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-glass);
+      background: var(--bg-primary);
+      color: var(--text-main);
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    /* Responsive Media Queries */
+    @media (max-width: 992px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+      }
+      .stat-item:nth-child(2)::after {
+        display: none;
+      }
+      .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bento-item.large, .bento-item.wide {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: block;
+      }
+      .nav-links {
+        position: fixed;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: var(--bg-secondary);
+        flex-direction: column;
+        padding: 32px 0;
+        gap: 24px;
+        border-bottom: 1px solid var(--border-glass);
+        transform: translateY(-150%);
+        transition: transform 0.35s ease;
+      }
+      .nav-links.active {
+        transform: translateY(0);
+      }
+      .nav-cta-desktop {
+        display: none;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .stat-item::after {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">
+        <div class="logo-icon">S</div>
+        <span>Sanrachna</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Light / Dark Mode Toggle -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Light/Dark Mode" title="Switch Theme">
+          <svg id="sunIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="moonIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#join" class="btn btn-primary nav-cta-desktop">Join Club</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Official College Event & Technical Club
+      </div>
+      <h1>Building Ideas.<br><span class="gradient-text">Creating Experiences.</span></h1>
+      <p>
+        Sanrachna is the vibrant hub for all campus events, technical workshops, hackathons, and cultural fests. Connect with innovators, showcase your talent, and make college life unforgettable.
+      </p>
+      <div class="hero-buttons">
+        <a href="#events" class="btn btn-primary">Explore Upcoming Events</a>
+        <a href="#join" class="btn btn-outline">Join the Community</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Quick Stats Bar -->
+  <div class="container stats-section reveal">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number gradient-text">50+</div>
+        <div class="stat-label">Events Hosted</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number gradient-text">1,000+</div>
+        <div class="stat-label">Active Students</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number gradient-text">20+</div>
+        <div class="stat-label">Workshops</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number gradient-text">15+</div>
+        <div class="stat-label">Core Team Members</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Upcoming Events Section -->
+  <section id="events">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">What's Next</span>
+        <h2>Upcoming <span class="gradient-text">Events</span></h2>
+        <p>Don't miss out on our upcoming hackathons, hands-on workshops, and cultural extravaganzas.</p>
+      </div>
+
+      <div class="events-grid">
+        <!-- Event 1 -->
+        <div class="event-card reveal">
+          <div class="event-img">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="Hackathon">
+            <span class="event-badge badge-tech">Technical</span>
+          </div>
+          <div class="event-body">
+            <h3>CodeForge 24-Hr Hackathon</h3>
+            <div class="event-meta">
+              <span>📅 Jan 18, 2027 • 09:00 AM</span>
+              <span>📍 Main Auditorium & Tech Lab</span>
+            </div>
+            <button class="btn btn-primary open-modal" data-event="CodeForge 24-Hr Hackathon">Register Now</button>
+          </div>
+        </div>
+
+        <!-- Event 2 -->
+        <div class="event-card reveal">
+          <div class="event-img">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="Cultural Night">
+            <span class="event-badge badge-cultural">Cultural</span>
+          </div>
+          <div class="event-body">
+            <h3>Sanrachna Rhythm Night</h3>
+            <div class="event-meta">
+              <span>📅 Feb 05, 2027 • 05:30 PM</span>
+              <span>📍 Open Air Theatre</span>
+            </div>
+            <button class="btn btn-primary open-modal" data-event="Sanrachna Rhythm Night">Register Now</button>
+          </div>
+        </div>
+
+        <!-- Event 3 -->
+        <div class="event-card reveal">
+          <div class="event-img">
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="UI/UX Workshop">
+            <span class="event-badge badge-workshop">Workshop</span>
+          </div>
+          <div class="event-body">
+            <h3>AI & Web Dev Bootcamp</h3>
+            <div class="event-meta">
+              <span>📅 Feb 14, 2027 • 10:30 AM</span>
+              <span>📍 Seminar Hall B</span>
+            </div>
+            <button class="btn btn-primary open-modal" data-event="AI & Web Dev Bootcamp">Register Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. What We Do / About Sanrachna -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">About Sanrachna</span>
+        <h2>Where Innovation Meets <span class="gradient-text">Celebration</span></h2>
+        <p>Our mission is to empower students beyond classrooms by blending technical excellence, creativity, and leadership.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card reveal">
+          <div class="pillar-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          </div>
+          <h3>Technical Workshops</h3>
+          <p>Hands-on sessions on web development, AI/ML, cloud computing, and competitive programming led by mentors and seniors.</p>
+        </div>
+
+        <div class="pillar-card reveal">
+          <div class="pillar-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+          </div>
+          <h3>Cultural & Fun Events</h3>
+          <p>Music nights, talent shows, gaming tournaments, and annual fests that bring the entire campus community together.</p>
+        </div>
+
+        <div class="pillar-card reveal">
+          <div class="pillar-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <h3>Leadership & Networking</h3>
+          <p>Develop event management, teamwork, and communication skills while building lifelong connections across departments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Past Event Highlights (Mini Gallery) -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Gallery</span>
+        <h2>Past Event <span class="gradient-text">Highlights</span></h2>
+        <p>A glimpse into the energy, creativity, and unforgettable moments from previous Sanrachna events.</p>
+      </div>
+
+      <div class="bento-grid reveal">
+        <div class="bento-item large">
+          <img src="image/event1.jpeg">
+          <div class="bento-overlay"><span>Annual Tech Summit 2026</span></div>
+        </div>
+        <div class="bento-item">
+          <img src="image/event2.jpeg" alt="Stage Event">
+          <div class="bento-overlay"><span>Freshers' Welcome</span></div>
+        </div>
+        <div class="bento-item">
+          <img src="image/event3.jpg" alt="Team Discussion">
+          <div class="bento-overlay"><span>Blood Donation Camp</span></div>
+        </div>
+        <div class="bento-item wide">
+          <img src="image/event4.jpg" alt="Keynote Speaker">
+          <div class="bento-overlay"><span>Samvidhan Divas</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CTA Banner -->
+  <section id="join">
+    <div class="container reveal">
+      <div class="cta-banner">
+        <h2>Ready to be a part of Sanrachna?</h2>
+        <p>Join our core team or register as a member to get early access to workshops, hackathons, and exclusive club perks.</p>
+        <div class="cta-buttons">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScz8aZegpbieLWyaZtxowHsCoY_Cz-1gNHfpzeXwjLKXfb5BA/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-white">Apply for Membership</a>
+          <a href="https://www.instagram.com/iicgecgodda?utm_source=ig_web_button_share_sheet&bqrl=ZDNlZDc0MzIxNw==" class="btn btn-glass-white">Follow on Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="team">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Core Committee</span>
+      <h2>Meet the <span class="gradient-text">Sanrachna Team</span></h2>
+      <p>The students leading events, media, operations, and technical initiatives across campus.</p>
+    </div>
+
+    <!-- Role Filter Tabs -->
+    <div class="team-filters">
+      <button class="filter-btn active" data-role="all">All Members</button>
+      <button class="filter-btn" data-role="leadership">Leadership</button>
+      <button class="filter-btn" data-role="media">Photography & Media</button>
+      <button class="filter-btn" data-role="tech">Tech & Design</button>
+      <button class="filter-btn" data-role="operations">Events & PR</button>
+    </div>
+
+    <!-- Team Grid -->
+    <div class="team-grid" id="teamGrid"></div>
+  </div>
+</section>
+
+  <!-- 8. Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <div class="logo-icon">S</div>
+            <span>Sanrachna</span>
+          </a>
+          <p>Building Ideas. Creating Experiences. The official event management, technical, and cultural club.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="LinkedIn">IN</a>
+            <a href="#" aria-label="YouTube">YT</a>
+            <a href="#" aria-label="GitHub">GH</a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#events">Upcoming Events</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Contact Us</h4>
+          <ul>
+            <li><a href="mailto:sanrachna.gecgodda@gmail.com">sanrachna.gecgodda@gmail.com</a></li>
+            <li><span style="color: var(--text-muted); font-size: 0.92rem;">Student Activity Center</span></li>
+            <li><span style="color: var(--text-muted); font-size: 0.92rem;">Governemnt Engineering college Godda</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 Sanrachna Club. All rights reserved. | GEC GODDA
+      </div>
+    </div>
+  </footer>
+
+  <!-- Event Registration Modal -->
+  <div class="modal-overlay" id="registerModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModal">&times;</button>
+      <h3 id="modalTitle">Register for Event</h3>
+      <p>Fill in your details below to reserve your spot.</p>
+      <form id="registerForm">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="e.g. Rahul Kumar" required>
+        </div>
+        <div class="form-group">
+          <label for="collegeEmail">College Email</label>
+          <input type="email" id="collegeEmail" placeholder="name@college.edu" required>
+        </div>
+        <div class="form-group">
+          <label for="branch">Branch & Semester</label>
+          <input type="text" id="branch" placeholder="e.g. CSE - 3rd Sem" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">Confirm Registration</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // 1. Light / Dark Mode Toggle with LocalStorage
+    const html = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    function setTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      localStorage.setItem('sanrachna-theme', theme);
+      if (theme === 'light') {
+        sunIcon.style.display = 'block';
+        moonIcon.style.display = 'none';
+      } else {
+        sunIcon.style.display = 'none';
+        moonIcon.style.display = 'block';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('sanrachna-theme') || 'dark';
+    setTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = html.getAttribute('data-theme');
+      setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    });
+
+    // 2. Mobile Menu Toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // 3. Scroll Reveal Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 4. Registration Modal
+    const modal = document.getElementById('registerModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const closeModal = document.getElementById('closeModal');
+    const registerForm = document.getElementById('registerForm');
+
+    document.querySelectorAll('.open-modal').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const eventName = btn.getAttribute('data-event');
+        modalTitle.textContent = eventName;
+        modal.classList.add('open');
+      });
+    });
+
+    closeModal.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    registerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('Registration submitted successfully! We will see you at ' + modalTitle.textContent + '.');
+      registerForm.reset();
+      modal.classList.remove('open');
+    });
+    
+    //Sanrachna team
+    const teamData = [
+  {
+    name: "Aarav Sharma",
+    role: "President",
+    group: "leadership",
+    branch: "CSE • 3rd Year",
+    photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
+    linkedin: "#",
+    instagram: "#"
+  },
+  {
+    name: "Priya Verma",
+    role: "Vice President",
+    group: "leadership",
+    branch: "ECE • 3rd Year",
+    photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
+    linkedin: "#",
+    instagram: "#"
+  },
+  {
+    name: "Rohan Das",
+    role: "Photography Lead",
+    group: "media",
+    branch: "ME • 2nd Year",
+    photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+    linkedin: "#",
+    instagram: "#"
+  },
+  {
+    name: "Ananya Singh",
+    role: "UI/UX & Web Lead",
+    group: "tech",
+    branch: "CSE • 3rd Year",
+    photo: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&q=80",
+    linkedin: "#",
+    instagram: "#"
+  },
+  {
+    name: "Vikash Kumar",
+    role: "Event Coordinator",
+    group: "operations",
+    branch: "EE • 2nd Year",
+    photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
+    linkedin: "#",
+    instagram: "#"
+  }
+];
+
+const teamGrid = document.getElementById("teamGrid");
+const teamFilterBtns = document.querySelectorAll(".team-filters .filter-btn");
+
+function renderTeam(group = "all") {
+  const list = group === "all"
+    ? teamData
+    : teamData.filter(member => member.group === group);
+
+  teamGrid.innerHTML = list.map(member => `
+    <div class="team-card">
+      <div class="team-avatar">
+        <img src="${member.photo}" alt="${member.name}" loading="lazy">
+      </div>
+      <h3>${member.name}</h3>
+      <div class="team-role">${member.role}</div>
+      <div class="team-meta">${member.branch}</div>
+      <div class="team-links">
+        <a href="${member.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="${member.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  `).join("");
+}
+
+teamFilterBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    teamFilterBtns.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderTeam(btn.dataset.role);
+  });
+});
+
+renderTeam();
+
+  </script>
+</body>
+</html>
